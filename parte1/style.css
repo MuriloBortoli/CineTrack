@@ -237,29 +237,46 @@ button:focus-visible {
     margin-bottom: 0.75rem;
 }
 
+.campo label {
+    font-weight: bold;
+}
+
 .acoes-form {
     display: flex;
     gap: 8px;
     justify-content: flex-end;
 }
 
-#form-filme input {
-    padding: 6px;
-    border-radius: 10px;
-    border: 1px solid black;
+#form-filme {
+    max-width: 480px;
+    margin: 1.25rem auto;
+    padding: 1.5rem;
+    background-color: var(--cor-card);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
-#form-filme select {
-    padding: 6px;
-    border-radius: 10px;
+#form-filme input,
+#form-filme select,
+#form-filme textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #777;
+    border-radius: 8px;
+    font: inherit;
 }
 
 #form-filme button {
-    width: 80px;
-    margin-top: 10px;
-    padding: 6px;
-    border-radius: 10px;
+    min-width: 90px;
+    margin-top: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
     border: 1px solid black;
+}
+
+#form-filme button[type="submit"] {
+    background-color: var(--cor-header);
+    color: white;
 }
 
 main {
