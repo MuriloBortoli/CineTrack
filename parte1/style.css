@@ -120,6 +120,19 @@ nav button.ativo {
     color: #ddd;
 }
 
+nav label {
+    margin-left: 8px;
+}
+
+nav select {
+    padding: 6px 10px;
+    border: 1px solid #268759;
+    border-radius: 15px;
+    background-color: white;
+    color: #1E5C34;
+    font: inherit;
+}
+
 #lista {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

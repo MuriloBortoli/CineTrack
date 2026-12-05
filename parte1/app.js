@@ -35,6 +35,7 @@ function carregar() {
 let filmes = carregar();
 let termoAtual = '';
 let statusAtual = 'todos';
+let ordemAtual = '';
 let editandoId = null; 
 
 const listaContainer = document.querySelector('#lista');
@@ -122,7 +123,17 @@ function atualizarRodape() {
 
 function atualizar() {
   const visiveis = aplicarFiltros(filmes, { termo: termoAtual, status: statusAtual });
-  renderizarCards(visiveis);
+  const ordenadas = [...visiveis];
+
+  if (ordemAtual === 'titulo') {
+    ordenadas.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+  } else if (ordemAtual === 'ano') {
+    ordenadas.sort((a, b) => b.ano - a.ano);
+  } else if (ordemAtual === 'nota') {
+    ordenadas.sort((a, b) => b.nota - a.nota);
+  }
+
+  renderizarCards(ordenadas);
   atualizarRodape();
 }
 
@@ -224,5 +235,12 @@ const aoDigitar = (e) => {
 };
 
 busca.addEventListener('input', debounce(aoDigitar, 300));
+
+const ordenar = document.querySelector('#ordenar');
+
+ordenar.addEventListener('change', (e) => {
+  ordemAtual = e.target.value;
+  atualizar();
+});
 
 atualizar();
