@@ -367,3 +367,32 @@ footer a {
         white-space: nowrap;
     }
 }
+
+@media print {
+    :root {
+        --cor-fundo: white;
+        --cor-card: white;
+        --cor-texto: black;
+        --cor-borda-card: #ddd;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    #busca,
+    #adicionar,
+    nav,
+    .acoes,
+    footer,
+    #modal {
+        display: none;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
